@@ -133,9 +133,9 @@ const ProductCard = ({ product, index = 0 }) => {
             <button
               data-testid={`edit-product-${product.id}`}
               onClick={handleEdit}
-              className="flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-bold transition-all bg-[var(--bg-elevated)] border border-[var(--border-color)] text-[var(--text-primary)] hover:border-[var(--accent-orange)] hover:text-[var(--accent-orange)]"
+              className="flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-bold transition-all bg-[var(--bg-elevated)] border border-[var(--border-color)] text-[var(--text-primary)] hover:border-[var(--accent-orange)] hover:text-[var(--accent-orange)]"
             >
-              <Edit3 className="w-3.5 h-3.5" />
+              <Edit3 className="w-3 h-3" />
               <span>Szerkesztés</span>
             </button>
           ) : (
@@ -143,12 +143,12 @@ const ProductCard = ({ product, index = 0 }) => {
               data-testid={`add-to-cart-${product.id}`}
               onClick={handleAddToCart}
               disabled={isAdding}
-              className={`btn-gradient flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-bold transition-all ${
+              className={`btn-gradient flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
                 isAdding ? 'scale-95 opacity-80' : ''
               }`}
             >
-              <Plus className={`w-3.5 h-3.5 transition-transform ${isAdding ? 'rotate-180' : ''}`} />
-              <span>{isAdding ? 'Hozzáadva!' : 'Kosárba'}</span>
+              <Plus className={`w-3 h-3 transition-transform ${isAdding ? 'rotate-180' : ''}`} />
+              <span>{isAdding ? 'OK!' : 'Kosárba'}</span>
             </button>
           )}
         </div>
