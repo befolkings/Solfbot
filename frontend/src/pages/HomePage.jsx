@@ -5,9 +5,8 @@ import CategoryTabs from '../components/CategoryTabs';
 import ProductCard from '../components/ProductCard';
 
 const HomePage = () => {
-  const { products, activeCategory, setCurrentPage } = useApp();
+  const { products, activeCategory, setCurrentPage, userMode, setUserMode } = useApp();
   const [showCategoryInfo, setShowCategoryInfo] = useState(false);
-  const [userMode, setUserMode] = useState('buyer'); // 'buyer' or 'seller'
 
   const filteredProducts = activeCategory === 'all' || activeCategory === 'foryou'
     ? products
