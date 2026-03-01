@@ -44,22 +44,6 @@ const HomePage = () => {
             <span>Rendelések</span>
           </button>
         </div>
-
-        {/* Stats Cards */}
-        <div className="grid grid-cols-3 gap-3 mb-4">
-          <div className="glass-light rounded-2xl p-4 text-center border border-[var(--border-color)]">
-            <div className="text-2xl font-bold text-[var(--text-primary)] mb-0.5">2.4k</div>
-            <div className="text-xs text-[var(--text-muted)]">Termék</div>
-          </div>
-          <div className="glass-light rounded-2xl p-4 text-center border border-[var(--border-color)]">
-            <div className="text-2xl font-bold text-gradient mb-0.5">156</div>
-            <div className="text-xs text-[var(--text-muted)]">Eladó</div>
-          </div>
-          <div className="glass-light rounded-2xl p-4 text-center border border-[var(--border-color)]">
-            <div className="text-2xl font-bold pi-symbol mb-0.5">50k+</div>
-            <div className="text-xs text-[var(--text-muted)]">Tranzakció</div>
-          </div>
-        </div>
       </div>
 
       {/* Category Tabs */}
