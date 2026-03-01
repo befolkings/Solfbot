@@ -50,7 +50,7 @@ const ProductCard = ({ product, index = 0 }) => {
         {/* Gradient overlay */}
         <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
         
-        {/* Favorite Button - More transparent (only in buyer mode) */}
+        {/* Favorite Button - Compact */}
         {!isSellerMode && (
           <button
             data-testid={`favorite-btn-${product.id}`}
@@ -58,14 +58,14 @@ const ProductCard = ({ product, index = 0 }) => {
               e.stopPropagation();
               toggleFavorite(product.id);
             }}
-            className={`heart-btn absolute top-3 right-3 w-9 h-9 rounded-full flex items-center justify-center transition-all ${
+            className={`heart-btn absolute top-2 right-2 w-7 h-7 rounded-full flex items-center justify-center transition-all ${
               isFavorite 
                 ? 'bg-white/30 backdrop-blur-md' 
                 : 'bg-black/20 backdrop-blur-md hover:bg-black/30'
             }`}
           >
             <Heart 
-              className={`w-4 h-4 transition-all ${
+              className={`w-3.5 h-3.5 transition-all ${
                 isFavorite ? 'text-red-500 scale-110' : 'text-white/90'
               }`}
               fill={isFavorite ? 'currentColor' : 'none'}
@@ -75,25 +75,25 @@ const ProductCard = ({ product, index = 0 }) => {
 
         {/* View count badge (seller mode) */}
         {isSellerMode && (
-          <div className="absolute top-3 right-3 flex items-center gap-1 px-2 py-1 bg-black/30 backdrop-blur-md rounded-full">
-            <Eye className="w-3 h-3 text-white/80" />
-            <span className="text-[10px] font-medium text-white/80">{viewCount}</span>
+          <div className="absolute top-2 right-2 flex items-center gap-1 px-1.5 py-0.5 bg-black/30 backdrop-blur-md rounded-full">
+            <Eye className="w-2.5 h-2.5 text-white/80" />
+            <span className="text-[9px] font-medium text-white/80">{viewCount}</span>
           </div>
         )}
 
         {/* Featured Badge */}
         {product.featured && (
-          <div className="absolute top-3 left-3 flex items-center gap-1 px-2 py-1 bg-gradient-to-r from-orange-500 to-orange-600 rounded-full shadow-lg shadow-orange-500/40">
-            <Zap className="w-3 h-3 text-white" fill="white" />
-            <span className="text-[10px] font-bold text-white">HOT</span>
+          <div className="absolute top-2 left-2 flex items-center gap-0.5 px-1.5 py-0.5 bg-gradient-to-r from-orange-500 to-orange-600 rounded-full shadow-lg shadow-orange-500/40">
+            <Zap className="w-2.5 h-2.5 text-white" fill="white" />
+            <span className="text-[9px] font-bold text-white">HOT</span>
           </div>
         )}
 
-        {/* Price on image - More transparent */}
-        <div className="absolute bottom-3 left-3">
-          <div className="flex items-baseline gap-1 px-2.5 py-1 bg-black/25 backdrop-blur-md rounded-lg">
-            <span className="text-xl font-bold text-white">{product.price}</span>
-            <span className="text-sm pi-symbol text-orange-300">π</span>
+        {/* Price on image - Compact */}
+        <div className="absolute bottom-2 left-2">
+          <div className="flex items-baseline gap-0.5 px-2 py-0.5 bg-black/25 backdrop-blur-md rounded-md">
+            <span className="text-base font-bold text-white">{product.price}</span>
+            <span className="text-xs pi-symbol text-orange-300">π</span>
           </div>
         </div>
       </div>
