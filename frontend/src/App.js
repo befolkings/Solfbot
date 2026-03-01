@@ -9,9 +9,7 @@ import CartPage from './pages/CartPage';
 import ProfilePage from './pages/ProfilePage';
 import SellerPage from './pages/SellerPage';
 
-// Context for global state
 export const AppContext = createContext();
-
 export const useApp = () => useContext(AppContext);
 
 function App() {
@@ -84,24 +82,24 @@ function App() {
 
   const renderPage = () => {
     switch(currentPage) {
-      case 'search':
-        return <SearchPage />;
-      case 'cart':
-        return <CartPage />;
-      case 'profile':
-        return <ProfilePage />;
-      case 'seller':
-        return <SellerPage />;
-      default:
-        return <HomePage />;
+      case 'search': return <SearchPage />;
+      case 'cart': return <CartPage />;
+      case 'profile': return <ProfilePage />;
+      case 'seller': return <SellerPage />;
+      default: return <HomePage />;
     }
   };
 
   return (
     <AppContext.Provider value={contextValue}>
-      <div className="min-h-screen bg-[#FAFAFA] pb-32">
+      <div className="min-h-screen gradient-bg noise pb-28 relative overflow-hidden">
+        {/* Animated background orbs */}
+        <div className="hero-orb orb-1" />
+        <div className="hero-orb orb-2" />
+        <div className="hero-orb orb-3" />
+        
         <Header />
-        <main className="max-w-lg mx-auto">
+        <main className="max-w-lg mx-auto relative z-10">
           {renderPage()}
         </main>
         <BottomNav />

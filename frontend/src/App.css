@@ -1,174 +1,222 @@
-/* Pi Verse Mart - Custom Styles */
+/* Pi Verse Mart - Premium Dark Theme */
 
-/* Gold accent utilities */
-.text-gold {
-  color: #D4AF37;
+/* Hero section gradient orbs */
+.hero-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(60px);
+  pointer-events: none;
 }
 
-.bg-gold {
-  background-color: #D4AF37;
+.orb-1 {
+  width: 300px;
+  height: 300px;
+  background: rgba(139, 92, 246, 0.3);
+  top: -100px;
+  right: -100px;
+  animation: float 8s ease-in-out infinite;
 }
 
-.border-gold {
-  border-color: #D4AF37;
+.orb-2 {
+  width: 200px;
+  height: 200px;
+  background: rgba(236, 72, 153, 0.2);
+  bottom: 100px;
+  left: -50px;
+  animation: float 10s ease-in-out infinite reverse;
 }
 
-.ring-gold {
-  --tw-ring-color: #D4AF37;
+.orb-3 {
+  width: 150px;
+  height: 150px;
+  background: rgba(6, 182, 212, 0.2);
+  top: 50%;
+  right: 20%;
+  animation: float 12s ease-in-out infinite;
 }
 
-/* Glass effect */
-.glass {
-  background: rgba(255, 255, 255, 0.85);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-}
-
-.glass-strong {
-  background: rgba(255, 255, 255, 0.95);
-  backdrop-filter: blur(30px);
-  -webkit-backdrop-filter: blur(30px);
-}
-
-/* Product card hover effects */
+/* Product card special effects */
 .product-card {
-  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.product-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 24px;
+  padding: 1px;
+  background: linear-gradient(135deg, rgba(139, 92, 246, 0.5), rgba(236, 72, 153, 0.5), rgba(249, 115, 22, 0.5));
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.5s;
+}
+
+.product-card:hover::before {
+  opacity: 1;
 }
 
 .product-card:hover {
-  transform: translateY(-4px);
-}
-
-.product-card:active {
-  transform: scale(0.98);
-}
-
-/* Image zoom on hover */
-.product-image {
-  transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+  transform: translateY(-12px) scale(1.02);
 }
 
 .product-card:hover .product-image {
-  transform: scale(1.05);
+  transform: scale(1.1);
 }
 
-/* Button hover states */
-.btn-gold {
-  background: linear-gradient(135deg, #D4AF37 0%, #B49B57 100%);
-  color: white;
-  transition: all 0.3s ease;
-}
-
-.btn-gold:hover {
-  background: linear-gradient(135deg, #B49B57 0%, #D4AF37 100%);
-  transform: translateY(-1px);
-  box-shadow: 0 4px 20px rgba(212, 175, 55, 0.4);
-}
-
-.btn-gold:active {
-  transform: translateY(0);
-}
-
-/* Heart animation */
+/* Heart button animation */
 .heart-btn {
-  transition: all 0.2s ease;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.heart-btn:hover {
+  transform: scale(1.1);
 }
 
 .heart-btn:active {
   transform: scale(1.3);
 }
 
-.heart-filled {
+.heart-btn.active {
   color: #ef4444;
-  fill: #ef4444;
 }
 
-/* Nav item active state */
+.heart-btn.active svg {
+  fill: #ef4444;
+  filter: drop-shadow(0 0 8px rgba(239, 68, 68, 0.6));
+}
+
+/* Navigation effects */
 .nav-item {
+  position: relative;
   transition: all 0.3s ease;
 }
 
-.nav-item.active {
-  color: #D4AF37;
+.nav-item::after {
+  content: '';
+  position: absolute;
+  bottom: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #8b5cf6, #ec4899);
+  border-radius: 2px;
+  transition: width 0.3s ease;
 }
 
 .nav-item.active::after {
-  content: '';
-  position: absolute;
-  bottom: -4px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 4px;
-  height: 4px;
-  background: #D4AF37;
-  border-radius: 50%;
+  width: 20px;
 }
 
-/* Category pill */
-.category-pill {
-  transition: all 0.3s ease;
-}
-
-.category-pill.active {
-  background: #18181B;
+.nav-item.active {
   color: white;
 }
 
-.category-pill:not(.active):hover {
-  background: rgba(24, 24, 27, 0.05);
-}
-
-/* Smooth page transitions */
-.page-enter {
-  opacity: 0;
-  transform: translateY(10px);
-}
-
-.page-enter-active {
-  opacity: 1;
-  transform: translateY(0);
-  transition: all 0.3s ease;
-}
-
-/* Quantity controls */
-.qty-btn {
-  transition: all 0.2s ease;
-}
-
-.qty-btn:hover {
-  background: #D4AF37;
-  color: white;
-}
-
-.qty-btn:active {
-  transform: scale(0.9);
-}
-
-/* Search input focus */
-.search-input:focus {
-  box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.2);
-}
-
-/* Avatar ring */
-.avatar-ring {
-  box-shadow: 0 0 0 2px #FAFAFA, 0 0 0 4px #D4AF37;
-}
-
-/* Floating animation */
-@keyframes float {
-  0%, 100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-5px);
-  }
-}
-
-.float {
-  animation: float 3s ease-in-out infinite;
+.nav-item.active svg {
+  filter: drop-shadow(0 0 8px rgba(139, 92, 246, 0.8));
 }
 
 /* Badge pulse */
 .badge-pulse {
-  animation: pulse-gold 2s infinite;
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+/* Price tag styling */
+.price-tag {
+  position: relative;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+}
+
+.price-tag::before {
+  content: '';
+  position: absolute;
+  inset: -4px -8px;
+  background: linear-gradient(135deg, rgba(251, 191, 36, 0.1), rgba(249, 115, 22, 0.1));
+  border-radius: 8px;
+  z-index: -1;
+}
+
+/* Quantity button styles */
+.qty-btn {
+  transition: all 0.2s ease;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.qty-btn:hover {
+  background: linear-gradient(135deg, #8b5cf6, #ec4899);
+  border-color: transparent;
+  transform: scale(1.1);
+}
+
+.qty-btn:active {
+  transform: scale(0.95);
+}
+
+/* Search input glow */
+.search-input:focus {
+  box-shadow: 
+    0 0 0 2px rgba(139, 92, 246, 0.3),
+    0 0 20px rgba(139, 92, 246, 0.2);
+}
+
+/* Avatar ring */
+.avatar-ring {
+  padding: 2px;
+  background: linear-gradient(135deg, #8b5cf6, #ec4899, #f97316);
+  border-radius: 50%;
+}
+
+/* Stats card glow on hover */
+.stat-card {
+  transition: all 0.3s ease;
+}
+
+.stat-card:hover {
+  background: rgba(139, 92, 246, 0.1);
+  border-color: rgba(139, 92, 246, 0.3);
+  transform: translateY(-4px);
+}
+
+/* Floating action button */
+.fab {
+  position: fixed;
+  bottom: 100px;
+  right: 20px;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #8b5cf6, #ec4899);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 30px rgba(139, 92, 246, 0.5);
+  transition: all 0.3s ease;
+  z-index: 40;
+}
+
+.fab:hover {
+  transform: scale(1.1) rotate(90deg);
+  box-shadow: 0 12px 40px rgba(139, 92, 246, 0.6);
+}
+
+/* Skeleton loading */
+@keyframes skeleton {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.skeleton {
+  background: linear-gradient(90deg, 
+    rgba(255,255,255,0.05) 0%, 
+    rgba(255,255,255,0.1) 50%, 
+    rgba(255,255,255,0.05) 100%);
+  background-size: 200% 100%;
+  animation: skeleton 1.5s infinite;
 }
