@@ -18,14 +18,14 @@ const ProductCard = ({ product, index = 0 }) => {
   return (
     <div 
       data-testid={`product-card-${product.id}`}
-      className="product-card rounded-3xl overflow-hidden opacity-0 animate-slide-up"
-      style={{ animationDelay: `${index * 0.1}s` }}
+      className="product-card rounded-2xl overflow-hidden opacity-0 animate-slide-up"
+      style={{ animationDelay: `${index * 0.08}s` }}
     >
-      {/* Image Container */}
-      <div className="relative aspect-[4/3] overflow-hidden bg-[var(--bg-elevated)]">
+      {/* Image Container - Shorter */}
+      <div className="relative aspect-[16/9] overflow-hidden bg-[var(--bg-elevated)]">
         {!imageLoaded && (
           <div className="absolute inset-0 flex items-center justify-center">
-            <div className="w-10 h-10 border-2 border-[var(--accent-orange)] border-t-transparent rounded-full animate-spin" />
+            <div className="w-8 h-8 border-2 border-[var(--accent-orange)] border-t-transparent rounded-full animate-spin" />
           </div>
         )}
         <img
@@ -38,20 +38,24 @@ const ProductCard = ({ product, index = 0 }) => {
         />
         
         {/* Gradient overlay */}
-        <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
         
-        {/* Favorite Button */}
+        {/* Favorite Button - More transparent */}
         <button
           data-testid={`favorite-btn-${product.id}`}
           onClick={(e) => {
             e.stopPropagation();
             toggleFavorite(product.id);
           }}
-          className={`heart-btn absolute top-4 right-4 w-11 h-11 glass rounded-full flex items-center justify-center ${isFavorite ? 'active' : ''}`}
+          className={`heart-btn absolute top-3 right-3 w-9 h-9 rounded-full flex items-center justify-center transition-all ${
+            isFavorite 
+              ? 'bg-white/30 backdrop-blur-md' 
+              : 'bg-black/20 backdrop-blur-md hover:bg-black/30'
+          }`}
         >
           <Heart 
-            className={`w-5 h-5 transition-all ${
-              isFavorite ? 'text-red-500 scale-110' : 'text-white/70'
+            className={`w-4 h-4 transition-all ${
+              isFavorite ? 'text-red-500 scale-110' : 'text-white/90'
             }`}
             fill={isFavorite ? 'currentColor' : 'none'}
           />
@@ -59,38 +63,38 @@ const ProductCard = ({ product, index = 0 }) => {
 
         {/* Featured Badge */}
         {product.featured && (
-          <div className="absolute top-4 left-4 flex items-center gap-1.5 px-3 py-1.5 bg-gradient-to-r from-orange-500 to-orange-600 rounded-full shadow-lg shadow-orange-500/50">
-            <Zap className="w-3.5 h-3.5 text-white" fill="white" />
-            <span className="text-xs font-bold text-white">HOT</span>
+          <div className="absolute top-3 left-3 flex items-center gap-1 px-2 py-1 bg-gradient-to-r from-orange-500 to-orange-600 rounded-full shadow-lg shadow-orange-500/40">
+            <Zap className="w-3 h-3 text-white" fill="white" />
+            <span className="text-[10px] font-bold text-white">HOT</span>
           </div>
         )}
 
-        {/* Price on image */}
-        <div className="absolute bottom-4 left-4">
-          <div className="price-tag flex items-baseline gap-1 px-3 py-1.5 glass rounded-xl">
-            <span className="text-2xl font-bold text-white">{product.price}</span>
-            <span className="text-lg pi-symbol">π</span>
+        {/* Price on image - More transparent */}
+        <div className="absolute bottom-3 left-3">
+          <div className="flex items-baseline gap-1 px-2.5 py-1 bg-black/25 backdrop-blur-md rounded-lg">
+            <span className="text-xl font-bold text-white">{product.price}</span>
+            <span className="text-sm pi-symbol text-orange-300">π</span>
           </div>
         </div>
       </div>
 
-      {/* Content */}
-      <div className="p-5">
+      {/* Content - Compact */}
+      <div className="p-4">
         {/* Title & Description */}
-        <div className="mb-4">
-          <h3 className="text-lg font-bold text-[var(--text-primary)] line-clamp-1 mb-1">
+        <div className="mb-3">
+          <h3 className="text-base font-bold text-[var(--text-primary)] line-clamp-1 mb-0.5">
             {product.title}
           </h3>
-          <p className="text-sm text-[var(--text-muted)] line-clamp-1">
+          <p className="text-xs text-[var(--text-muted)] line-clamp-1">
             {product.description}
           </p>
         </div>
 
         {/* Seller & Add to Cart */}
         <div className="flex items-center justify-between">
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2">
             <div className="avatar-ring">
-              <div className="w-9 h-9 rounded-full overflow-hidden bg-[var(--bg-elevated)]">
+              <div className="w-7 h-7 rounded-full overflow-hidden bg-[var(--bg-elevated)]">
                 {product.seller.avatar ? (
                   <img 
                     src={product.seller.avatar} 
@@ -99,18 +103,18 @@ const ProductCard = ({ product, index = 0 }) => {
                   />
                 ) : (
                   <div className="w-full h-full flex items-center justify-center">
-                    <User className="w-4 h-4 text-[var(--text-muted)]" />
+                    <User className="w-3 h-3 text-[var(--text-muted)]" />
                   </div>
                 )}
               </div>
             </div>
             <div>
-              <span className="text-sm font-medium text-[var(--text-secondary)] block max-w-[100px] truncate">
+              <span className="text-xs font-medium text-[var(--text-secondary)] block max-w-[80px] truncate">
                 {product.seller.name}
               </span>
-              <div className="flex items-center gap-1">
-                <Star className="w-3 h-3 text-orange-400" fill="currentColor" />
-                <span className="text-xs text-[var(--text-muted)]">4.9</span>
+              <div className="flex items-center gap-0.5">
+                <Star className="w-2.5 h-2.5 text-orange-400" fill="currentColor" />
+                <span className="text-[10px] text-[var(--text-muted)]">4.9</span>
               </div>
             </div>
           </div>
@@ -119,11 +123,11 @@ const ProductCard = ({ product, index = 0 }) => {
             data-testid={`add-to-cart-${product.id}`}
             onClick={handleAddToCart}
             disabled={isAdding}
-            className={`btn-gradient flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-bold transition-all ${
+            className={`btn-gradient flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-bold transition-all ${
               isAdding ? 'scale-95 opacity-80' : ''
             }`}
           >
-            <Plus className={`w-4 h-4 transition-transform ${isAdding ? 'rotate-180' : ''}`} />
+            <Plus className={`w-3.5 h-3.5 transition-transform ${isAdding ? 'rotate-180' : ''}`} />
             <span>{isAdding ? 'Hozzáadva!' : 'Kosárba'}</span>
           </button>
         </div>

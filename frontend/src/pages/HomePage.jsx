@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ShoppingBag, ArrowUpDown, TrendingUp, Flame, Info, X, Package, Users, Repeat, Star } from 'lucide-react';
+import { ShoppingBag, ArrowUpDown, TrendingUp, Flame, Info, X, Package, Users, Repeat, Star, Plus } from 'lucide-react';
 import { useApp } from '../App';
 import CategoryTabs from '../components/CategoryTabs';
 import ProductCard from '../components/ProductCard';
@@ -7,6 +7,7 @@ import ProductCard from '../components/ProductCard';
 const HomePage = () => {
   const { products, activeCategory, setCurrentPage } = useApp();
   const [showCategoryInfo, setShowCategoryInfo] = useState(false);
+  const [userMode, setUserMode] = useState('buyer'); // 'buyer' or 'seller'
 
   const filteredProducts = activeCategory === 'all' || activeCategory === 'foryou'
     ? products
@@ -36,7 +37,6 @@ const HomePage = () => {
     avgPrice: filteredProducts.length > 0 
       ? Math.round(filteredProducts.reduce((sum, p) => sum + p.price, 0) / filteredProducts.length)
       : 0,
-    // Mock transaction data based on category
     transactions: activeCategory === 'all' ? 1247 
       : activeCategory === 'foryou' ? 892
       : activeCategory === 'vehicles' ? 456
@@ -51,50 +51,73 @@ const HomePage = () => {
 
   return (
     <div data-testid="home-page">
-      {/* Hero Section */}
-      <div className="px-5 pt-6 pb-2">
-        <div className="flex items-center justify-between mb-6">
-          <div>
-            <h1 className="text-2xl font-bold text-[var(--text-primary)] mb-1">Üdvözlünk! 👋</h1>
-            <p className="text-[var(--text-muted)] text-sm">Fedezd fel a legjobb ajánlatokat</p>
+      {/* Top Bar - Toggle & Add Button */}
+      <div className="px-5 pt-4 pb-2">
+        <div className="flex items-center justify-between">
+          {/* Buyer/Seller Toggle */}
+          <div className="flex items-center bg-[var(--bg-elevated)] rounded-xl p-1">
+            <button
+              data-testid="toggle-buyer"
+              onClick={() => setUserMode('buyer')}
+              className={`px-4 py-2 rounded-lg text-sm font-semibold transition-all ${
+                userMode === 'buyer'
+                  ? 'bg-gradient-to-r from-orange-500 to-orange-600 text-white shadow-lg'
+                  : 'text-[var(--text-muted)] hover:text-[var(--text-primary)]'
+              }`}
+            >
+              Vevő
+            </button>
+            <button
+              data-testid="toggle-seller"
+              onClick={() => setUserMode('seller')}
+              className={`px-4 py-2 rounded-lg text-sm font-semibold transition-all ${
+                userMode === 'seller'
+                  ? 'bg-gradient-to-r from-orange-500 to-orange-600 text-white shadow-lg'
+                  : 'text-[var(--text-muted)] hover:text-[var(--text-primary)]'
+              }`}
+            >
+              Eladó
+            </button>
           </div>
+
+          {/* Add Product Button */}
           <button
-            data-testid="orders-button"
-            onClick={() => setCurrentPage('profile')}
+            data-testid="add-product-button"
+            onClick={() => setCurrentPage('seller')}
             className="btn-gradient flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold"
           >
-            <ShoppingBag className="w-4 h-4" />
-            <span>Rendelések</span>
+            <Plus className="w-4 h-4" />
+            <span>Hozzáadás</span>
           </button>
         </div>
       </div>
 
-      {/* Category Tabs */}
+      {/* Category Tabs - Moved up */}
       <CategoryTabs />
 
-      {/* Section Header with Info Button */}
-      <div className="px-5 pb-4 flex items-center justify-between">
-        <div className="flex items-center gap-3">
-          <div className={`w-10 h-10 rounded-xl bg-gradient-to-br ${currentCategory.color} flex items-center justify-center shadow-lg`}>
-            <Icon className="w-5 h-5 text-white" />
+      {/* Section Header with Info Button - Compact */}
+      <div className="px-5 pb-3 flex items-center justify-between">
+        <div className="flex items-center gap-2">
+          <div className={`w-8 h-8 rounded-lg bg-gradient-to-br ${currentCategory.color} flex items-center justify-center shadow-md`}>
+            <Icon className="w-4 h-4 text-white" />
           </div>
-          <h2 className="text-xl font-bold text-[var(--text-primary)]">
+          <h2 className="text-lg font-bold text-[var(--text-primary)]">
             {currentCategory.title}
           </h2>
           {/* Info Button */}
           <button
             data-testid="category-info-button"
             onClick={() => setShowCategoryInfo(true)}
-            className="w-8 h-8 rounded-full bg-[var(--bg-elevated)] hover:bg-[var(--accent-orange)] hover:text-white flex items-center justify-center transition-all border border-[var(--border-color)]"
+            className="w-7 h-7 rounded-full bg-[var(--bg-elevated)] hover:bg-[var(--accent-orange)] hover:text-white flex items-center justify-center transition-all border border-[var(--border-color)]"
           >
-            <Info className="w-4 h-4" />
+            <Info className="w-3.5 h-3.5" />
           </button>
         </div>
         <button 
           data-testid="sort-button"
-          className="flex items-center gap-2 px-4 py-2 glass-light border border-[var(--border-color)] rounded-xl text-sm text-[var(--text-secondary)] hover:border-[var(--accent-orange)] transition-colors"
+          className="flex items-center gap-1.5 px-3 py-1.5 glass-light border border-[var(--border-color)] rounded-lg text-xs text-[var(--text-secondary)] hover:border-[var(--accent-orange)] transition-colors"
         >
-          <ArrowUpDown className="w-4 h-4" />
+          <ArrowUpDown className="w-3.5 h-3.5" />
           <span>Legújabb</span>
         </button>
       </div>
@@ -102,7 +125,7 @@ const HomePage = () => {
       {/* Products Grid */}
       <div className="px-5 pb-8">
         {sortedProducts.length > 0 ? (
-          <div className="grid grid-cols-1 gap-5 stagger">
+          <div className="grid grid-cols-1 gap-4 stagger">
             {sortedProducts.map((product, index) => (
               <ProductCard 
                 key={product.id} 
@@ -112,9 +135,9 @@ const HomePage = () => {
             ))}
           </div>
         ) : (
-          <div className="text-center py-20">
-            <div className="w-20 h-20 glass-light border border-[var(--border-color)] rounded-full flex items-center justify-center mx-auto mb-6">
-              <ShoppingBag className="w-10 h-10 text-[var(--text-muted)]" />
+          <div className="text-center py-16">
+            <div className="w-16 h-16 glass-light border border-[var(--border-color)] rounded-full flex items-center justify-center mx-auto mb-4">
+              <ShoppingBag className="w-8 h-8 text-[var(--text-muted)]" />
             </div>
             <p className="text-[var(--text-muted)]">Nincs termék ebben a kategóriában</p>
           </div>
@@ -163,7 +186,6 @@ const HomePage = () => {
 
             {/* Stats Grid */}
             <div className="grid grid-cols-2 gap-3 mb-6">
-              {/* Product Count */}
               <div className="bg-[var(--bg-elevated)] rounded-2xl p-4">
                 <div className="flex items-center gap-2 mb-2">
                   <Package className="w-5 h-5 text-[var(--accent-orange)]" />
@@ -174,7 +196,6 @@ const HomePage = () => {
                 </div>
               </div>
 
-              {/* Sellers */}
               <div className="bg-[var(--bg-elevated)] rounded-2xl p-4">
                 <div className="flex items-center gap-2 mb-2">
                   <Users className="w-5 h-5 text-blue-500" />
@@ -185,7 +206,6 @@ const HomePage = () => {
                 </div>
               </div>
 
-              {/* Transactions */}
               <div className="bg-[var(--bg-elevated)] rounded-2xl p-4">
                 <div className="flex items-center gap-2 mb-2">
                   <Repeat className="w-5 h-5 text-green-500" />
@@ -196,7 +216,6 @@ const HomePage = () => {
                 </div>
               </div>
 
-              {/* Sales */}
               <div className="bg-[var(--bg-elevated)] rounded-2xl p-4">
                 <div className="flex items-center gap-2 mb-2">
                   <TrendingUp className="w-5 h-5 text-purple-500" />
