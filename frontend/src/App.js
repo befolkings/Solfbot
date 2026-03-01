@@ -142,7 +142,7 @@ function App() {
         )}
         
         <Header />
-        <main ref={mainRef} className="max-w-lg mx-auto relative z-10">
+        <main ref={mainRef} className="max-w-lg mx-auto relative z-10 pt-16">
           {renderPage()}
         </main>
         <BottomNav />

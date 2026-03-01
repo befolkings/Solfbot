@@ -8,7 +8,7 @@ const Header = () => {
   return (
     <header 
       data-testid="header"
-      className="sticky top-0 z-50 glass border-b border-[var(--border-color)]"
+      className="fixed top-0 left-0 right-0 z-50 bg-[var(--bg-card)] border-b border-[var(--border-color)]"
     >
       <div className="max-w-lg mx-auto px-5 py-4">
         <div className="flex items-center justify-between">
