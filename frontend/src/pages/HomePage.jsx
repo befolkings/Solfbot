@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ShoppingBag, ArrowUpDown, TrendingUp, Flame, Info, X, Package, Users, Repeat, Star, Plus } from 'lucide-react';
+import { ShoppingBag, ArrowUpDown, TrendingUp, Flame, Info, X, Package, Users, Repeat, Star, PackagePlus, Store, ClipboardList } from 'lucide-react';
 import { useApp } from '../App';
 import CategoryTabs from '../components/CategoryTabs';
 import ProductCard from '../components/ProductCard';
