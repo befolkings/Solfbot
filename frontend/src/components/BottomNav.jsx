@@ -85,7 +85,6 @@ const BottomNav = () => {
             })}
           </div>
         </div>
-      </div>
     </nav>
   );
 };
