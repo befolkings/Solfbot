@@ -31,8 +31,8 @@ const ProductCard = ({ product, index = 0 }) => {
       className="product-card rounded-2xl overflow-hidden opacity-0 animate-slide-up"
       style={{ animationDelay: `${index * 0.08}s` }}
     >
-      {/* Image Container - Shorter */}
-      <div className="relative aspect-[16/9] overflow-hidden bg-[var(--bg-elevated)]">
+      {/* Image Container - Ultra Compact */}
+      <div className="relative aspect-[21/9] overflow-hidden bg-[var(--bg-elevated)]">
         {!imageLoaded && (
           <div className="absolute inset-0 flex items-center justify-center">
             <div className="w-8 h-8 border-2 border-[var(--accent-orange)] border-t-transparent rounded-full animate-spin" />
