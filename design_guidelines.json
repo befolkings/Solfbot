@@ -1,0 +1,187 @@
+{
+  "metadata": {
+    "project_name": "Pi Verse Mart",
+    "designer": "E1: The Anti-AI Designer",
+    "theme": "Ethereal Luxury (Light)",
+    "version": "1.0",
+    "last_updated": "2024-05-22"
+  },
+  "design_philosophy": {
+    "core_concept": "Digital Atelier",
+    "vibe": "Világos, Elegáns (Light, Elegant), Premium, Airy, Tactile",
+    "principles": [
+      "Fusion: High-fashion editorial meets functional marketplace",
+      "Emotion: Trust, Sophistication, Calm",
+      "Negative Space: 3x standard spacing to create luxury",
+      "Content First: Products are art pieces, UI is the gallery frame"
+    ],
+    "anti_patterns": [
+      "Generic 'SaaS Blue' or 'Crypto Neon' colors",
+      "Standard 12-col grids without variation",
+      "Small, cramped product cards",
+      "Default Inter font for headings"
+    ]
+  },
+  "typography": {
+    "font_family": {
+      "headings": "Playfair Display, serif",
+      "body": "Manrope, sans-serif",
+      "accent": "Syne, sans-serif"
+    },
+    "scale": {
+      "h1": "text-4xl md:text-6xl font-medium tracking-tight leading-[1.1]",
+      "h2": "text-3xl md:text-4xl font-normal tracking-tight",
+      "h3": "text-xl md:text-2xl font-medium",
+      "body": "text-base leading-relaxed text-muted-foreground",
+      "caption": "text-xs tracking-widest uppercase font-semibold text-muted-foreground/80"
+    },
+    "installation": "Import from Google Fonts: Playfair Display (400,500,600,700), Manrope (400,500,600), Syne (700)"
+  },
+  "colors": {
+    "palette": {
+      "name": "Alabaster & Gold",
+      "background": {
+        "default": "#FAFAFA",
+        "paper": "#FFFFFF",
+        "subtle": "#F4F4F5"
+      },
+      "foreground": {
+        "primary": "#18181B",
+        "secondary": "#52525B",
+        "muted": "#A1A1AA"
+      },
+      "brand": {
+        "primary": "#18181B",
+        "accent": "#D4AF37",
+        "pi_currency": "#B49B57"
+      },
+      "status": {
+        "success": "#3F6212",
+        "error": "#9F1239",
+        "warning": "#B45309"
+      }
+    },
+    "tailwind_vars": {
+      "--background": "0 0% 98%",
+      "--foreground": "240 10% 3.9%",
+      "--card": "0 0% 100%",
+      "--card-foreground": "240 10% 3.9%",
+      "--popover": "0 0% 100%",
+      "--popover-foreground": "240 10% 3.9%",
+      "--primary": "240 5.9% 10%",
+      "--primary-foreground": "0 0% 98%",
+      "--secondary": "240 4.8% 95.9%",
+      "--secondary-foreground": "240 5.9% 10%",
+      "--muted": "240 4.8% 95.9%",
+      "--muted-foreground": "240 3.8% 46.1%",
+      "--accent": "46 63% 52%",
+      "--accent-foreground": "240 5.9% 10%",
+      "--destructive": "0 84.2% 60.2%",
+      "--destructive-foreground": "0 0% 98%",
+      "--border": "240 5.9% 90%",
+      "--input": "240 5.9% 90%",
+      "--ring": "240 5.9% 10%",
+      "--radius": "1rem"
+    }
+  },
+  "components": {
+    "ProductCard": {
+      "style": "Minimalist 'Polaroid' style. Massive image aspect ratio (4:5 or 1:1). No visible border, subtle large shadow on hover only. Price and Title below image with generous padding.",
+      "visuals": "rounded-3xl bg-white shadow-sm hover:shadow-xl transition-all duration-500 ease-out group"
+    },
+    "BottomNav": {
+      "style": "Floating Glass Island. Detached from bottom edge. High blur.",
+      "classes": "fixed bottom-6 left-4 right-4 md:left-1/2 md:-translate-x-1/2 md:w-96 bg-white/80 backdrop-blur-xl border border-white/20 shadow-2xl rounded-full px-6 py-4 flex justify-between items-center z-50"
+    },
+    "CategoryTabs": {
+      "style": "Pill-shaped, text-only active state with subtle background indicator.",
+      "classes": "whitespace-nowrap px-6 py-3 rounded-full text-sm font-medium transition-all"
+    },
+    "Header": {
+      "style": "Clean, minimal. Logo centered or left. Icons on right (Search, Wishlist). Transparent background that becomes frosted on scroll.",
+      "classes": "sticky top-0 z-40 w-full transition-all duration-300"
+    }
+  },
+  "layout_strategies": {
+    "grid_system": "Responsive Masonry-like Feel. Mobile: 1 col (hero) + 2 col (grid). Desktop: 3 or 4 cols.",
+    "spacing": "p-6 for mobile containers, p-12 for desktop sections. Gap-6 minimum.",
+    "safe_area": "pb-32 (to account for floating nav)"
+  },
+  "image_assets": {
+    "vehicles": [
+      {
+        "url": "https://images.unsplash.com/photo-1762314908505-24bccd998715?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzNDR8MHwxfHNlYXJjaHw0fHxsdXh1cnklMjBjYXIlMjBzdHVkaW8lMjBsaWdodGluZ3xlbnwwfHx8fDE3NzIzNDgxNTN8MA&ixlib=rb-4.1.0&q=85",
+        "alt": "Midnight Sport Coupe",
+        "price": "314 π"
+      },
+      {
+        "url": "https://images.pexels.com/photos/32644774/pexels-photo-32644774.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "alt": "Genesis Luxury Sedan",
+        "price": "520 π"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1753030505007-98ceef668415?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzNDR8MHwxfHNlYXJjaHwyfHxsdXh1cnklMjBjYXIlMjBzdHVkaW8lMjBsaWdodGluZ3xlbnwwfHx8fDE3NzIzNDgxNTN8MA&ixlib=rb-4.1.0&q=85",
+        "alt": "Land Rover Defender",
+        "price": "800 π"
+      },
+      {
+         "url": "https://images.pexels.com/photos/8359715/pexels-photo-8359715.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+         "alt": "Vintage Red Sports Car",
+         "price": "1200 π"
+      }
+    ],
+    "parts": [
+      {
+        "url": "https://images.unsplash.com/photo-1765211003422-20b834cd9913?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA2MDV8MHwxfHNlYXJjaHwyfHxhZXN0aGV0aWMlMjBjYXIlMjBwYXJ0cyUyMHBob3RvZ3JhcGh5fGVufDB8fHx8MTc3MjM0ODE1N3ww&ixlib=rb-4.1.0&q=85",
+        "alt": "Vintage Chrome Wheel",
+        "price": "45 π"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1766232144159-fb6174dd57ad?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA2MDV8MHwxfHNlYXJjaHwzfHxhZXN0aGV0aWMlMjBjYXIlMjBwYXJ0cyUyMHBob3RvZ3JhcGh5fGVufDB8fHx8MTc3MjM0ODE1N3ww&ixlib=rb-4.1.0&q=85",
+        "alt": "Classic Headlight Assembly",
+        "price": "25 π"
+      }
+    ],
+    "general": [
+      {
+        "url": "https://images.unsplash.com/photo-1738900737999-c7b0b26addc2?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA2MTJ8MHwxfHNlYXJjaHw0fHxtaW5pbWFsaXN0JTIwZGVzaWduZXIlMjBmdXJuaXR1cmV8ZW58MHx8fHwxNzcyMzQ4MTU0fDA&ixlib=rb-4.1.0&q=85",
+        "alt": "Minimalist Dining Set",
+        "price": "150 π"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1592885331172-bf57d2281135?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA2MTJ8MHwxfHNlYXJjaHwyfHxtaW5pbWFsaXN0JTIwZGVzaWduZXIlMjBmdXJuaXR1cmV8ZW58MHx8fHwxNzcyMzQ4MTU0fDA&ixlib=rb-4.1.0&q=85",
+        "alt": "White Modern Chair",
+        "price": "30 π"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1625245488600-f03fef636a3c?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1MTN8MHwxfHNlYXJjaHw0fHxoaWdoJTIwZW5kJTIwaGVhZHBob25lcyUyMHNsZWVrfGVufDB8fHx8MTc3MjM0ODE1NXww&ixlib=rb-4.1.0&q=85",
+        "alt": "Premium Wireless Audio",
+        "price": "85 π"
+      }
+    ],
+    "avatars": [
+      "https://images.unsplash.com/photo-1675186914580-94356f7c012c?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NzB8MHwxfHNlYXJjaHwyfHxwcm9mZXNzaW9uYWwlMjBwb3J0cmFpdCUyMGRpdmVyc2UlMjBzbWlsaW5nfGVufDB8fHx8MTc3MjM0ODE1N3ww&ixlib=rb-4.1.0&q=85",
+      "https://images.unsplash.com/photo-1650213236604-6dd826c965c0?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NzB8MHwxfHNlYXJjaHw0fHxwcm9mZXNzaW9uYWwlMjBwb3J0cmFpdCUyMGRpdmVyc2UlMjBzbWlsaW5nfGVufDB8fHx8MTc3MjM0ODE1N3ww&ixlib=rb-4.1.0&q=85",
+      "https://images.unsplash.com/photo-1758518731468-98e90ffd7430?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NzB8MHwxfHNlYXJjaHwxfHxwcm9mZXNzaW9uYWwlMjBwb3J0cmFpdCUyMGRpdmVyc2UlMjBzbWlsaW5nfGVufDB8fHx8MTc3MjM0ODE1N3ww&ixlib=rb-4.1.0&q=85"
+    ]
+  },
+  "instructions_to_main_agent": [
+    "1. UPDATE THEME: Overwrite /app/frontend/src/index.css with the provided tailwind_vars to establish the 'Alabaster & Gold' light theme.",
+    "2. INSTALL DEPENDENCIES: Install 'lucide-react' for icons, 'framer-motion' for animations, 'clsx' and 'tailwind-merge' for utils.",
+    "3. FONTS: Add the Google Fonts link to public/index.html for Playfair Display and Manrope.",
+    "4. LAYOUT: Create a MainLayout component that handles the BottomNav and safe areas.",
+    "5. MOCK DATA: Create a 'data.js' file exporting the products list using the 'image_assets' JSON provided.",
+    "6. COMPONENTS: Build 'ProductCard.js', 'CategoryTabs.js', 'BottomNav.js' using the specified styles. DO NOT use default Shadcn styles; overwrite them.",
+    "7. PAGES: Implement 'Home.js' (with For You, All, Vehicles, Parts tabs), 'Cart.js' (drawer or page), 'Profile.js'.",
+    "8. CURRENCY: Always display prices with the Pi symbol (e.g., '314 π') in a gold/accent color.",
+    "9. LANGUAGE: Add a small 'HU' selector in the Header or Profile.",
+    "10. TESTING: Ensure all interactive elements have data-testid attributes."
+  ],
+  "universal_guidelines": [
+    "Do not use gradients for backgrounds, use solid soft colors or subtle grain.",
+    "Avoid 'box' designs; prefer open space and whitespace.",
+    "Use 'backdrop-blur' heavily for floating elements.",
+    "Ensure the 'Pi' branding is elegant, not gimmicky.",
+    "Mobile First: Test the layout width 'max-w-md mx-auto' logic for desktop view to simulate mobile app experience if needed, or make it fully responsive."
+  ]
+}
