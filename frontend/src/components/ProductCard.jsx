@@ -98,45 +98,34 @@ const ProductCard = ({ product, index = 0 }) => {
         </div>
       </div>
 
-      {/* Content - Compact */}
-      <div className="p-4">
+      {/* Content - Ultra Compact */}
+      <div className="p-3">
         {/* Title & Description */}
-        <div className="mb-3">
-          <h3 className="text-base font-bold text-[var(--text-primary)] line-clamp-1 mb-0.5">
+        <div className="mb-2">
+          <h3 className="text-sm font-bold text-[var(--text-primary)] line-clamp-1">
             {product.title}
           </h3>
-          <p className="text-xs text-[var(--text-muted)] line-clamp-1">
-            {product.description}
-          </p>
         </div>
 
         {/* Seller & Action Button */}
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <div className="avatar-ring">
-              <div className="w-7 h-7 rounded-full overflow-hidden bg-[var(--bg-elevated)]">
-                {product.seller.avatar ? (
-                  <img 
-                    src={product.seller.avatar} 
-                    alt={product.seller.name}
-                    className="w-full h-full object-cover"
-                  />
-                ) : (
-                  <div className="w-full h-full flex items-center justify-center">
-                    <User className="w-3 h-3 text-[var(--text-muted)]" />
-                  </div>
-                )}
-              </div>
+            <div className="w-6 h-6 rounded-full overflow-hidden bg-[var(--bg-elevated)] ring-1 ring-[var(--accent-orange)]">
+              {product.seller.avatar ? (
+                <img 
+                  src={product.seller.avatar} 
+                  alt={product.seller.name}
+                  className="w-full h-full object-cover"
+                />
+              ) : (
+                <div className="w-full h-full flex items-center justify-center">
+                  <User className="w-3 h-3 text-[var(--text-muted)]" />
+                </div>
+              )}
             </div>
-            <div>
-              <span className="text-xs font-medium text-[var(--text-secondary)] block max-w-[80px] truncate">
-                {product.seller.name}
-              </span>
-              <div className="flex items-center gap-0.5">
-                <Star className="w-2.5 h-2.5 text-orange-400" fill="currentColor" />
-                <span className="text-[10px] text-[var(--text-muted)]">4.9</span>
-              </div>
-            </div>
+            <span className="text-xs text-[var(--text-muted)] max-w-[60px] truncate">
+              {product.seller.name}
+            </span>
           </div>
 
           {/* Different button based on mode */}
