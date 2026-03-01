@@ -1,53 +1,112 @@
-import { useEffect } from "react";
-import "@/App.css";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
-import axios from "axios";
+import React, { useState, createContext, useContext } from 'react';
+import '@/App.css';
+import { products as initialProducts, categories } from './data/products';
+import Header from './components/Header';
+import BottomNav from './components/BottomNav';
+import HomePage from './pages/HomePage';
+import SearchPage from './pages/SearchPage';
+import CartPage from './pages/CartPage';
+import ProfilePage from './pages/ProfilePage';
+import SellerPage from './pages/SellerPage';
 
-const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
-const API = `${BACKEND_URL}/api`;
+// Context for global state
+export const AppContext = createContext();
 
-const Home = () => {
-  const helloWorldApi = async () => {
-    try {
-      const response = await axios.get(`${API}/`);
-      console.log(response.data.message);
-    } catch (e) {
-      console.error(e, `errored out requesting / api`);
+export const useApp = () => useContext(AppContext);
+
+function App() {
+  const [currentPage, setCurrentPage] = useState('home');
+  const [cart, setCart] = useState([]);
+  const [favorites, setFavorites] = useState([]);
+  const [searchQuery, setSearchQuery] = useState('');
+  const [activeCategory, setActiveCategory] = useState('all');
+  const [showSearch, setShowSearch] = useState(false);
+
+  const addToCart = (product) => {
+    setCart(prev => {
+      const existing = prev.find(item => item.id === product.id);
+      if (existing) {
+        return prev.map(item => 
+          item.id === product.id 
+            ? { ...item, quantity: item.quantity + 1 }
+            : item
+        );
+      }
+      return [...prev, { ...product, quantity: 1 }];
+    });
+  };
+
+  const removeFromCart = (productId) => {
+    setCart(prev => prev.filter(item => item.id !== productId));
+  };
+
+  const updateCartQuantity = (productId, quantity) => {
+    if (quantity <= 0) {
+      removeFromCart(productId);
+      return;
+    }
+    setCart(prev => prev.map(item => 
+      item.id === productId ? { ...item, quantity } : item
+    ));
+  };
+
+  const toggleFavorite = (productId) => {
+    setFavorites(prev => 
+      prev.includes(productId)
+        ? prev.filter(id => id !== productId)
+        : [...prev, productId]
+    );
+  };
+
+  const cartTotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+  const cartCount = cart.reduce((sum, item) => sum + item.quantity, 0);
+
+  const contextValue = {
+    products: initialProducts,
+    categories,
+    cart,
+    favorites,
+    searchQuery,
+    setSearchQuery,
+    activeCategory,
+    setActiveCategory,
+    currentPage,
+    setCurrentPage,
+    showSearch,
+    setShowSearch,
+    addToCart,
+    removeFromCart,
+    updateCartQuantity,
+    toggleFavorite,
+    cartTotal,
+    cartCount
+  };
+
+  const renderPage = () => {
+    switch(currentPage) {
+      case 'search':
+        return <SearchPage />;
+      case 'cart':
+        return <CartPage />;
+      case 'profile':
+        return <ProfilePage />;
+      case 'seller':
+        return <SellerPage />;
+      default:
+        return <HomePage />;
     }
   };
 
-  useEffect(() => {
-    helloWorldApi();
-  }, []);
-
   return (
-    <div>
-      <header className="App-header">
-        <a
-          className="App-link"
-          href="https://emergent.sh"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <img src="https://avatars.githubusercontent.com/in/1201222?s=120&u=2686cf91179bbafbc7a71bfbc43004cf9ae1acea&v=4" />
-        </a>
-        <p className="mt-5">Building something incredible ~!</p>
-      </header>
-    </div>
-  );
-};
-
-function App() {
-  return (
-    <div className="App">
-      <BrowserRouter>
-        <Routes>
-          <Route path="/" element={<Home />}>
-            <Route index element={<Home />} />
-          </Route>
-        </Routes>
-      </BrowserRouter>
-    </div>
+    <AppContext.Provider value={contextValue}>
+      <div className="min-h-screen bg-[#FAFAFA] pb-32">
+        <Header />
+        <main className="max-w-lg mx-auto">
+          {renderPage()}
+        </main>
+        <BottomNav />
+      </div>
+    </AppContext.Provider>
   );
 }
 
