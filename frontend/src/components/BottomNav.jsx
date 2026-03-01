@@ -40,8 +40,7 @@ const BottomNav = () => {
         navVisible ? 'nav-visible' : 'nav-hidden'
       }`}
     >
-      <div className="max-w-lg mx-auto px-4">
-        <div className="glass rounded-t-2xl shadow-2xl border-t border-x border-[var(--border-color)] px-2 py-2 safe-bottom">
+      <div className="glass border-t border-[var(--border-color)] px-4 py-2 safe-bottom">
           <div className="flex justify-between items-center">
             {navItems.map((item) => {
               const Icon = item.icon;
