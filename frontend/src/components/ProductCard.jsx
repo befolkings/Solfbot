@@ -154,10 +154,13 @@ const ProductCard = ({ product, index = 0 }) => {
         <div 
           data-testid={`info-modal-${product.id}`}
           className="fixed inset-0 z-[100] flex items-center justify-center p-4"
-          onClick={() => setShowInfo(false)}
         >
-          {/* Backdrop */}
-          <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" />
+          {/* Backdrop - clickable to close */}
+          <div 
+            data-testid={`info-modal-backdrop-${product.id}`}
+            className="absolute inset-0 bg-black/60 backdrop-blur-sm cursor-pointer"
+            onClick={() => setShowInfo(false)}
+          />
           
           {/* Modal Content */}
           <div 
