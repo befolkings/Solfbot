@@ -3,51 +3,47 @@
 ## Project Overview
 **Name:** Pi Verse Mart  
 **Type:** Premium E-commerce Marketplace UI Demo  
-**Status:** MVP Complete - V4  
+**Status:** MVP Complete - V5  
 **Last Updated:** 2026-03-01
 
-## Latest Update
-- ✅ Info gomb átkerült a kategória cím mellé
-- ✅ Modal az aktuális kategória statisztikáit mutatja
-- ✅ Statisztikák változnak kategória váltáskor
+## Latest Update (V5)
+- ✅ Vevő/Eladó toggle gomb a tetején
+- ✅ + Hozzáadás gomb termék feltöltéshez
+- ✅ Kategória sor feljebb került
+- ✅ Kompaktabb termékkártyák (16:9 arány)
+- ✅ Átlátszóbb szív gomb (backdrop-blur)
+- ✅ Átlátszóbb ár keret (bg-black/25)
 
-## Kategória Info Modal Tartalom
-- **Termékek** - termékek száma a kategóriában
-- **Eladók** - egyedi eladók száma
-- **Tranzakciók** - tranzakciók száma
-- **Eladások** - összes eladás
-- **Átlagár** - átlagos ár Pi-ban
-- **Összérték** - összes termék értéke
-- **Kiemelt termékek** - HOT badge-es termékek
+## Layout Structure
+1. Header (logo, theme toggle, search, favorites, cart)
+2. Vevő/Eladó Toggle + Hozzáadás gomb
+3. Kategória fülek
+4. Kategória cím + Info gomb + Rendezés
+5. Termékkártyák (kompakt 16:9)
+6. Alsó navigáció (scroll-hide)
 
 ## Core Features
-✅ Light/Dark témaváltó (világos alapértelmezett)
+✅ Light/Dark témaváltó
 ✅ Narancssárga akcentusok
-✅ Chat oldal az alsó menüben
-✅ Görgetéskor eltűnő navigáció
+✅ Vevő/Eladó mód váltó
+✅ Chat oldal
 ✅ Kategória info modal
-✅ Termék böngészés, kosár, kedvencek
-
-## Pages
-1. **Home** - Termékek, kategóriák, info gomb
-2. **Chat** - Üzenetlista eladókkal
-3. **Cart** - Kosár összesítéssel
-4. **Profile** - Profil, Pi egyenleg, témaváltó
-5. **Seller** - Eladói irányítópult
+✅ Kompakt termékkártyák
+✅ Átlátszó UI elemek
 
 ## Tech Stack
-- React 19 with Context API
-- Tailwind CSS with CSS Variables
+- React 19 + Context API
+- Tailwind CSS + CSS Variables
 - Lucide React icons
 - Mock data
 
 ## History
-- [2026-03-01] V1: Initial MVP
-- [2026-03-01] V2: Dark premium redesign  
-- [2026-03-01] V3: Theme toggle, chat, scroll-hide nav
-- [2026-03-01] V4: Category info modal
+- V1: Initial MVP
+- V2: Dark premium redesign  
+- V3: Theme toggle, chat, scroll-hide nav
+- V4: Category info modal
+- V5: Toggle, compact cards, transparent UI
 
 ## Future
-- P1: Real-time chat
 - P1: Backend integration
 - P2: Pi payment
