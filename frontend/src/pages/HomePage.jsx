@@ -50,43 +50,48 @@ const HomePage = () => {
 
   return (
     <div data-testid="home-page">
-      {/* Top Bar - Toggle Icons & Orders Button */}
+      {/* Top Bar - Toggle & Orders Button */}
       <div className="px-5 pt-4 pb-2">
         <div className="flex items-center justify-between">
-          {/* Buyer/Seller Toggle with Icons */}
-          <div className="flex items-center gap-2">
-            <div className="flex items-center bg-[var(--bg-elevated)] rounded-xl p-1">
+          {/* Mode Toggle & Add Product */}
+          <div className="flex items-center gap-3">
+            {/* Single Toggle Button */}
+            <button
+              data-testid="mode-toggle"
+              onClick={() => setUserMode(userMode === 'buyer' ? 'seller' : 'buyer')}
+              className="flex items-center gap-3 px-4 py-2.5 rounded-xl bg-[var(--bg-elevated)] border border-[var(--border-color)] hover:border-[var(--accent-orange)] transition-all"
+            >
               {/* Buyer Icon */}
-              <button
-                data-testid="toggle-buyer"
-                onClick={() => setUserMode('buyer')}
-                className={`p-2.5 rounded-lg transition-all ${
-                  userMode === 'buyer'
-                    ? 'bg-gradient-to-r from-orange-500 to-orange-600 text-white shadow-lg'
-                    : 'text-[var(--text-muted)] hover:text-[var(--text-primary)]'
-                }`}
-              >
+              <div className={`p-2 rounded-lg transition-all ${
+                userMode === 'buyer'
+                  ? 'bg-gradient-to-r from-orange-500 to-orange-600 text-white shadow-lg shadow-orange-500/30'
+                  : 'bg-transparent text-[var(--text-muted)]'
+              }`}>
                 <ShoppingBag className="w-5 h-5" />
-              </button>
+              </div>
+              
+              {/* Toggle Indicator */}
+              <div className="w-12 h-7 rounded-full bg-[var(--bg-card)] border border-[var(--border-color)] p-1 relative">
+                <div className={`w-5 h-5 rounded-full bg-gradient-to-r from-orange-500 to-orange-600 shadow-md transition-transform duration-300 ${
+                  userMode === 'seller' ? 'translate-x-5' : 'translate-x-0'
+                }`} />
+              </div>
+              
               {/* Seller Icon */}
-              <button
-                data-testid="toggle-seller"
-                onClick={() => setUserMode('seller')}
-                className={`p-2.5 rounded-lg transition-all ${
-                  userMode === 'seller'
-                    ? 'bg-gradient-to-r from-orange-500 to-orange-600 text-white shadow-lg'
-                    : 'text-[var(--text-muted)] hover:text-[var(--text-primary)]'
-                }`}
-              >
+              <div className={`p-2 rounded-lg transition-all ${
+                userMode === 'seller'
+                  ? 'bg-gradient-to-r from-orange-500 to-orange-600 text-white shadow-lg shadow-orange-500/30'
+                  : 'bg-transparent text-[var(--text-muted)]'
+              }`}>
                 <Store className="w-5 h-5" />
-              </button>
-            </div>
+              </div>
+            </button>
             
             {/* Add Product Icon */}
             <button
               data-testid="add-product-button"
               onClick={() => setCurrentPage('seller')}
-              className="p-2.5 rounded-xl bg-[var(--bg-elevated)] text-[var(--text-muted)] hover:bg-[var(--accent-orange)] hover:text-white transition-all"
+              className="p-2.5 rounded-xl bg-[var(--bg-elevated)] border border-[var(--border-color)] text-[var(--text-muted)] hover:bg-[var(--accent-orange)] hover:text-white hover:border-[var(--accent-orange)] transition-all"
             >
               <PackagePlus className="w-5 h-5" />
             </button>
