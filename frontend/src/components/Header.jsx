@@ -1,9 +1,9 @@
 import React from 'react';
-import { Search, Heart, ShoppingBag, Menu, Sun, Moon, Sparkles } from 'lucide-react';
+import { Search, Heart, Menu, Sun, Moon, Sparkles } from 'lucide-react';
 import { useApp } from '../App';
 
 const Header = () => {
-  const { setCurrentPage, setShowSearch, favorites, cartCount, theme, toggleTheme } = useApp();
+  const { setCurrentPage, setShowSearch, favorites, theme, toggleTheme } = useApp();
 
   return (
     <header 
@@ -36,7 +36,7 @@ const Header = () => {
             </button>
           </div>
 
-          {/* Actions */}
+          {/* Actions - Order: Theme, Heart, Search */}
           <div className="flex items-center gap-1">
             {/* Theme Toggle */}
             <button 
@@ -51,17 +51,7 @@ const Header = () => {
               )}
             </button>
 
-            <button 
-              data-testid="search-button"
-              onClick={() => {
-                setCurrentPage('search');
-                setShowSearch(true);
-              }}
-              className="p-2.5 rounded-xl hover:bg-[var(--bg-elevated)] transition-all group"
-            >
-              <Search className="w-5 h-5 text-[var(--text-secondary)] group-hover:text-[var(--accent-orange)] transition-colors" />
-            </button>
-            
+            {/* Favorites */}
             <button 
               data-testid="favorites-button"
               className="p-2.5 rounded-xl hover:bg-[var(--bg-elevated)] transition-all relative group"
@@ -74,17 +64,16 @@ const Header = () => {
               )}
             </button>
             
+            {/* Search */}
             <button 
-              data-testid="cart-header-button"
-              onClick={() => setCurrentPage('cart')}
-              className="p-2.5 rounded-xl hover:bg-[var(--bg-elevated)] transition-all relative group"
+              data-testid="search-button"
+              onClick={() => {
+                setCurrentPage('search');
+                setShowSearch(true);
+              }}
+              className="p-2.5 rounded-xl hover:bg-[var(--bg-elevated)] transition-all group"
             >
-              <ShoppingBag className="w-5 h-5 text-[var(--text-secondary)] group-hover:text-[var(--accent-orange)] transition-colors" />
-              {cartCount > 0 && (
-                <span className="absolute -top-0.5 -right-0.5 w-5 h-5 bg-gradient-to-r from-orange-500 to-orange-600 text-white text-[10px] font-bold rounded-full flex items-center justify-center shadow-lg shadow-orange-500/50 badge-pulse">
-                  {cartCount}
-                </span>
-              )}
+              <Search className="w-5 h-5 text-[var(--text-secondary)] group-hover:text-[var(--accent-orange)] transition-colors" />
             </button>
           </div>
         </div>

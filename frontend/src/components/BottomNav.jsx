@@ -7,26 +7,25 @@ const BottomNav = () => {
 
   // Different nav items based on user mode
   const buyerNavItems = [
-    { id: 'home', icon: Home, label: 'F\u0151oldal' },
+    { id: 'home', icon: Home, label: 'Főoldal' },
     { id: 'chat', icon: MessageCircle, label: 'Chat' },
-    { id: 'cart', icon: ShoppingCart, label: 'Kos\u00e1r', badge: cartCount },
+    { id: 'cart', icon: ShoppingCart, label: 'Kosár', badge: cartCount },
     { id: 'profile', icon: User, label: 'Profil' },
-    { id: 'seller', icon: Store, label: 'Elad\u00f3' }
+    { id: 'seller', icon: Store, label: 'Eladó' }
   ];
 
   const sellerNavItems = [
-    { id: 'home', icon: Home, label: 'F\u0151oldal' },
+    { id: 'home', icon: Home, label: 'Főoldal' },
     { id: 'chat', icon: MessageCircle, label: 'Chat' },
-    { id: 'add', icon: Plus, label: 'Hozz\u00e1ad', isAdd: true },
+    { id: 'add', icon: Plus, label: 'Hozzáad', isAdd: true },
     { id: 'profile', icon: User, label: 'Profil' },
-    { id: 'seller', icon: Store, label: 'Elad\u00f3' }
+    { id: 'seller', icon: Store, label: 'Eladó' }
   ];
 
   const navItems = userMode === 'seller' ? sellerNavItems : buyerNavItems;
 
   const handleNavClick = (item) => {
     if (item.isAdd) {
-      // Navigate to seller page for adding product
       setCurrentPage('seller');
     } else {
       setCurrentPage(item.id);
@@ -40,51 +39,51 @@ const BottomNav = () => {
         navVisible ? 'nav-visible' : 'nav-hidden'
       }`}
     >
-      <div className="glass border-t border-[var(--border-color)] px-4 py-2 safe-bottom">
-          <div className="flex justify-between items-center">
-            {navItems.map((item) => {
-              const Icon = item.icon;
-              const isActive = item.isAdd ? false : currentPage === item.id;
-              const isAddButton = item.isAdd;
-              
-              return (
-                <button
-                  key={item.id}
-                  data-testid={`nav-${item.id}`}
-                  onClick={() => handleNavClick(item)}
-                  className={`nav-item relative flex flex-col items-center gap-1 px-4 py-3 rounded-xl transition-all ${
-                    isAddButton
-                      ? 'bg-gradient-to-r from-orange-500 to-orange-600 text-white shadow-lg shadow-orange-500/30 -mt-4 scale-110'
-                      : isActive 
-                        ? 'active' 
-                        : 'text-[var(--text-muted)] hover:text-[var(--text-secondary)]'
-                  }`}
-                >
-                  <div className="relative">
-                    <Icon 
-                      className={`w-5 h-5 transition-all duration-300 ${
-                        isAddButton ? 'text-white' :
-                        isActive ? 'text-[var(--accent-orange)] scale-110' : ''
-                      }`} 
-                      strokeWidth={isActive || isAddButton ? 2.5 : 2}
-                    />
-                    {item.badge > 0 && !isAddButton && (
-                      <span className="absolute -top-2 -right-3 min-w-[18px] h-[18px] bg-gradient-to-r from-orange-500 to-orange-600 text-white text-[10px] font-bold rounded-full flex items-center justify-center px-1 shadow-lg shadow-orange-500/50">
-                        {item.badge}
-                      </span>
-                    )}
-                  </div>
-                  <span className={`text-[10px] font-medium transition-all ${
-                    isAddButton ? 'text-white opacity-100' :
-                    isActive ? 'text-[var(--accent-orange)] opacity-100' : 'opacity-0'
-                  }`}>
-                    {item.label}
-                  </span>
-                </button>
-              );
-            })}
-          </div>
+      <div className="bg-[var(--bg-card)] border-t border-[var(--border-color)] px-4 py-2 safe-bottom">
+        <div className="flex justify-between items-center max-w-lg mx-auto">
+          {navItems.map((item) => {
+            const Icon = item.icon;
+            const isActive = item.isAdd ? false : currentPage === item.id;
+            const isAddButton = item.isAdd;
+            
+            return (
+              <button
+                key={item.id}
+                data-testid={`nav-${item.id}`}
+                onClick={() => handleNavClick(item)}
+                className={`nav-item relative flex flex-col items-center gap-1 px-4 py-3 rounded-xl transition-all ${
+                  isAddButton
+                    ? 'bg-gradient-to-r from-orange-500 to-orange-600 text-white shadow-lg shadow-orange-500/30 -mt-4 scale-110'
+                    : isActive 
+                      ? 'active' 
+                      : 'text-[var(--text-muted)] hover:text-[var(--text-secondary)]'
+                }`}
+              >
+                <div className="relative">
+                  <Icon 
+                    className={`w-5 h-5 transition-all duration-300 ${
+                      isAddButton ? 'text-white' :
+                      isActive ? 'text-[var(--accent-orange)] scale-110' : ''
+                    }`} 
+                    strokeWidth={isActive || isAddButton ? 2.5 : 2}
+                  />
+                  {item.badge > 0 && !isAddButton && (
+                    <span className="absolute -top-2 -right-3 min-w-[18px] h-[18px] bg-gradient-to-r from-orange-500 to-orange-600 text-white text-[10px] font-bold rounded-full flex items-center justify-center px-1 shadow-lg shadow-orange-500/50">
+                      {item.badge}
+                    </span>
+                  )}
+                </div>
+                <span className={`text-[10px] font-medium transition-all ${
+                  isAddButton ? 'text-white opacity-100' :
+                  isActive ? 'text-[var(--accent-orange)] opacity-100' : 'opacity-0'
+                }`}>
+                  {item.label}
+                </span>
+              </button>
+            );
+          })}
         </div>
+      </div>
     </nav>
   );
 };
