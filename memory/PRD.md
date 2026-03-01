@@ -3,53 +3,53 @@
 ## Project Overview
 **Name:** Pi Verse Mart  
 **Type:** Premium E-commerce Marketplace UI Demo  
-**Status:** MVP Complete - REDESIGNED  
+**Status:** MVP Complete - V2  
 **Last Updated:** 2026-03-01
 
-## Original Problem Statement
-Create a much more beautiful and designer marketplace app similar to Pi Verse Mart screenshot but dramatically more elegant and visually stunning.
+## User Requirements (Latest)
+1. ✅ Világos/sötét téma váltó (világos az alapértelmezett)
+2. ✅ Narancssárga aktív gombok
+3. ✅ Chat gomb a keresés helyett az alsó menüben
+4. ✅ Alsó menü illeszkedik a telefon aljához
+5. ✅ Görgetéskor eltűnik az alsó menü
 
-## User Choices
-- All original features retained
-- **DARK premium theme** (redesigned from light)
-- Pi currency stays
-- UI demo only (no backend needed)
-
-## Design Theme - "Cyberpunk Luxury"
-- **Background:** Animated gradient with floating orbs
-- **Style:** Glassmorphism, 3D effects, neon glows
-- **Colors:** Violet → Pink → Orange gradients
+## Design Theme
+- **Light Mode (Default):** Clean white/gray with orange accents
+- **Dark Mode:** Deep dark with orange accents and gradient orbs
+- **Accent Color:** Orange (#f97316)
 - **Fonts:** Outfit (primary), Space Grotesk (accents)
-- **Effects:** Hover animations, pulse effects, shimmer
 
-## Core Features Implemented
-✅ Animated gradient background with 3 floating orbs
-✅ Glassmorphism cards with gradient borders on hover
-✅ Product cards with HOT badge, hover scale effects
-✅ Pi prices with gold gradient styling
-✅ Category tabs with gradient active state
-✅ Add to Cart with animation feedback
-✅ Favorites with red glow effect
-✅ Search with popular searches grid
-✅ Floating bottom navigation with indicator
-✅ Profile with gradient avatar ring & Pi balance
-✅ Seller dashboard with earnings & stats
-✅ Noise texture overlay for premium feel
+## Core Features
+✅ Theme toggle (light/dark) in header
+✅ Theme toggle card in Profile page
+✅ Bottom nav with: Home, Chat, Cart, Profile, Seller
+✅ Chat page with message list and conversation view
+✅ Nav hides on scroll down, shows on scroll up
+✅ Safe area support for modern phones
+✅ Orange gradient active states
+✅ All original features (products, cart, favorites, etc.)
+
+## Pages
+1. **Home** - Products, categories, stats
+2. **Chat** - Message list with sellers
+3. **Cart** - Shopping cart with summary
+4. **Profile** - User info, Pi balance, settings
+5. **Seller** - Seller dashboard with stats
+6. **Search** - Product search (via header icon)
 
 ## Tech Stack
-- React 19
-- Tailwind CSS + Custom animations
+- React 19 with Context API
+- Tailwind CSS with CSS Variables
 - Lucide React icons
 - Mock data (no backend)
 
 ## What's Done
-- [2026-03-01] Initial MVP with light theme
-- [2026-03-01] Complete redesign with dark premium theme
-- All animations and interactions implemented
-- 100% test pass rate
+- [2026-03-01] Initial MVP
+- [2026-03-01] Dark premium redesign
+- [2026-03-01] Light/dark toggle, orange theme, chat, scroll-hide nav
 
 ## Future Enhancements
-- P1: User authentication flow
-- P1: Backend integration with MongoDB
-- P2: Real Pi cryptocurrency payment
-- P2: Dark/Light mode toggle
+- P1: Real-time chat with WebSocket
+- P1: Backend integration
+- P2: Pi cryptocurrency payment
+- P2: Push notifications
