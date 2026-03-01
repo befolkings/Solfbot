@@ -17,10 +17,10 @@ const HomePage = () => {
 
   const categoryTitles = {
     foryou: { title: 'Neked ajánljuk', icon: Flame, color: 'from-orange-500 to-red-500' },
-    all: { title: 'Minden termék', icon: TrendingUp, color: 'from-violet-500 to-pink-500' },
-    vehicles: { title: 'Járművek', icon: TrendingUp, color: 'from-cyan-500 to-blue-500' },
-    parts: { title: 'Alkatrészek', icon: TrendingUp, color: 'from-green-500 to-emerald-500' },
-    general: { title: 'Egyéb termékek', icon: TrendingUp, color: 'from-purple-500 to-indigo-500' }
+    all: { title: 'Minden termék', icon: TrendingUp, color: 'from-orange-500 to-orange-600' },
+    vehicles: { title: 'Járművek', icon: TrendingUp, color: 'from-orange-400 to-orange-600' },
+    parts: { title: 'Alkatrészek', icon: TrendingUp, color: 'from-orange-500 to-amber-500' },
+    general: { title: 'Egyéb termékek', icon: TrendingUp, color: 'from-orange-600 to-red-500' }
   };
 
   const currentCategory = categoryTitles[activeCategory] || categoryTitles.all;
@@ -32,13 +32,13 @@ const HomePage = () => {
       <div className="px-5 pt-6 pb-2">
         <div className="flex items-center justify-between mb-6">
           <div>
-            <h1 className="text-2xl font-bold text-white mb-1">Üdvözlünk! 👋</h1>
-            <p className="text-white/50 text-sm">Fedezd fel a legjobb ajánlatokat</p>
+            <h1 className="text-2xl font-bold text-[var(--text-primary)] mb-1">Üdvözlünk! 👋</h1>
+            <p className="text-[var(--text-muted)] text-sm">Fedezd fel a legjobb ajánlatokat</p>
           </div>
           <button
             data-testid="orders-button"
             onClick={() => setCurrentPage('profile')}
-            className="btn-gradient flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold text-white"
+            className="btn-gradient flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold"
           >
             <ShoppingBag className="w-4 h-4" />
             <span>Rendelések</span>
@@ -47,17 +47,17 @@ const HomePage = () => {
 
         {/* Stats Cards */}
         <div className="grid grid-cols-3 gap-3 mb-4">
-          <div className="glass-light rounded-2xl p-4 text-center">
-            <div className="text-2xl font-bold text-white mb-0.5">2.4k</div>
-            <div className="text-xs text-white/40">Termék</div>
+          <div className="glass-light rounded-2xl p-4 text-center border border-[var(--border-color)]">
+            <div className="text-2xl font-bold text-[var(--text-primary)] mb-0.5">2.4k</div>
+            <div className="text-xs text-[var(--text-muted)]">Termék</div>
           </div>
-          <div className="glass-light rounded-2xl p-4 text-center">
+          <div className="glass-light rounded-2xl p-4 text-center border border-[var(--border-color)]">
             <div className="text-2xl font-bold text-gradient mb-0.5">156</div>
-            <div className="text-xs text-white/40">Eladó</div>
+            <div className="text-xs text-[var(--text-muted)]">Eladó</div>
           </div>
-          <div className="glass-light rounded-2xl p-4 text-center">
+          <div className="glass-light rounded-2xl p-4 text-center border border-[var(--border-color)]">
             <div className="text-2xl font-bold pi-symbol mb-0.5">50k+</div>
-            <div className="text-xs text-white/40">Tranzakció</div>
+            <div className="text-xs text-[var(--text-muted)]">Tranzakció</div>
           </div>
         </div>
       </div>
@@ -71,13 +71,13 @@ const HomePage = () => {
           <div className={`w-10 h-10 rounded-xl bg-gradient-to-br ${currentCategory.color} flex items-center justify-center shadow-lg`}>
             <Icon className="w-5 h-5 text-white" />
           </div>
-          <h2 className="text-xl font-bold text-white">
+          <h2 className="text-xl font-bold text-[var(--text-primary)]">
             {currentCategory.title}
           </h2>
         </div>
         <button 
           data-testid="sort-button"
-          className="flex items-center gap-2 px-4 py-2 glass-light rounded-xl text-sm text-white/70 hover:text-white transition-colors"
+          className="flex items-center gap-2 px-4 py-2 glass-light border border-[var(--border-color)] rounded-xl text-sm text-[var(--text-secondary)] hover:border-[var(--accent-orange)] transition-colors"
         >
           <ArrowUpDown className="w-4 h-4" />
           <span>Legújabb</span>
@@ -98,10 +98,10 @@ const HomePage = () => {
           </div>
         ) : (
           <div className="text-center py-20">
-            <div className="w-20 h-20 glass rounded-full flex items-center justify-center mx-auto mb-6">
-              <ShoppingBag className="w-10 h-10 text-white/30" />
+            <div className="w-20 h-20 glass-light border border-[var(--border-color)] rounded-full flex items-center justify-center mx-auto mb-6">
+              <ShoppingBag className="w-10 h-10 text-[var(--text-muted)]" />
             </div>
-            <p className="text-white/50">Nincs termék ebben a kategóriában</p>
+            <p className="text-[var(--text-muted)]">Nincs termék ebben a kategóriában</p>
           </div>
         )}
       </div>

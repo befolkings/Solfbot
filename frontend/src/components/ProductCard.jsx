@@ -18,14 +18,14 @@ const ProductCard = ({ product, index = 0 }) => {
   return (
     <div 
       data-testid={`product-card-${product.id}`}
-      className="product-card glass rounded-3xl overflow-hidden opacity-0 animate-slide-up"
+      className="product-card rounded-3xl overflow-hidden opacity-0 animate-slide-up"
       style={{ animationDelay: `${index * 0.1}s` }}
     >
       {/* Image Container */}
-      <div className="relative aspect-[4/3] overflow-hidden bg-gradient-to-br from-white/5 to-transparent">
+      <div className="relative aspect-[4/3] overflow-hidden bg-[var(--bg-elevated)]">
         {!imageLoaded && (
           <div className="absolute inset-0 flex items-center justify-center">
-            <div className="w-10 h-10 border-2 border-violet-500 border-t-transparent rounded-full animate-spin" />
+            <div className="w-10 h-10 border-2 border-[var(--accent-orange)] border-t-transparent rounded-full animate-spin" />
           </div>
         )}
         <img
@@ -59,7 +59,7 @@ const ProductCard = ({ product, index = 0 }) => {
 
         {/* Featured Badge */}
         {product.featured && (
-          <div className="absolute top-4 left-4 flex items-center gap-1.5 px-3 py-1.5 bg-gradient-to-r from-violet-500 to-pink-500 rounded-full shadow-lg shadow-violet-500/50">
+          <div className="absolute top-4 left-4 flex items-center gap-1.5 px-3 py-1.5 bg-gradient-to-r from-orange-500 to-orange-600 rounded-full shadow-lg shadow-orange-500/50">
             <Zap className="w-3.5 h-3.5 text-white" fill="white" />
             <span className="text-xs font-bold text-white">HOT</span>
           </div>
@@ -78,10 +78,10 @@ const ProductCard = ({ product, index = 0 }) => {
       <div className="p-5">
         {/* Title & Description */}
         <div className="mb-4">
-          <h3 className="text-lg font-bold text-white mb-1 line-clamp-1">
+          <h3 className="text-lg font-bold text-[var(--text-primary)] mb-1 line-clamp-1">
             {product.title}
           </h3>
-          <p className="text-sm text-white/50 line-clamp-1">
+          <p className="text-sm text-[var(--text-muted)] line-clamp-1">
             {product.description}
           </p>
         </div>
@@ -90,7 +90,7 @@ const ProductCard = ({ product, index = 0 }) => {
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-3">
             <div className="avatar-ring">
-              <div className="w-9 h-9 rounded-full overflow-hidden bg-white/10">
+              <div className="w-9 h-9 rounded-full overflow-hidden bg-[var(--bg-elevated)]">
                 {product.seller.avatar ? (
                   <img 
                     src={product.seller.avatar} 
@@ -99,18 +99,18 @@ const ProductCard = ({ product, index = 0 }) => {
                   />
                 ) : (
                   <div className="w-full h-full flex items-center justify-center">
-                    <User className="w-4 h-4 text-white/40" />
+                    <User className="w-4 h-4 text-[var(--text-muted)]" />
                   </div>
                 )}
               </div>
             </div>
             <div>
-              <span className="text-sm font-medium text-white/80 block max-w-[100px] truncate">
+              <span className="text-sm font-medium text-[var(--text-secondary)] block max-w-[100px] truncate">
                 {product.seller.name}
               </span>
               <div className="flex items-center gap-1">
-                <Star className="w-3 h-3 text-yellow-400" fill="currentColor" />
-                <span className="text-xs text-white/40">4.9</span>
+                <Star className="w-3 h-3 text-orange-400" fill="currentColor" />
+                <span className="text-xs text-[var(--text-muted)]">4.9</span>
               </div>
             </div>
           </div>
@@ -119,7 +119,7 @@ const ProductCard = ({ product, index = 0 }) => {
             data-testid={`add-to-cart-${product.id}`}
             onClick={handleAddToCart}
             disabled={isAdding}
-            className={`btn-gradient flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-bold text-white transition-all ${
+            className={`btn-gradient flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-bold transition-all ${
               isAdding ? 'scale-95 opacity-80' : ''
             }`}
           >

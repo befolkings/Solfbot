@@ -1,4 +1,4 @@
-import React, { useState, createContext, useContext } from 'react';
+import React, { useState, createContext, useContext, useEffect, useRef } from 'react';
 import '@/App.css';
 import { products as initialProducts, categories } from './data/products';
 import Header from './components/Header';
@@ -8,6 +8,7 @@ import SearchPage from './pages/SearchPage';
 import CartPage from './pages/CartPage';
 import ProfilePage from './pages/ProfilePage';
 import SellerPage from './pages/SellerPage';
+import ChatPage from './pages/ChatPage';
 
 export const AppContext = createContext();
 export const useApp = () => useContext(AppContext);
@@ -19,6 +20,39 @@ function App() {
   const [searchQuery, setSearchQuery] = useState('');
   const [activeCategory, setActiveCategory] = useState('all');
   const [showSearch, setShowSearch] = useState(false);
+  const [theme, setTheme] = useState('light');
+  const [navVisible, setNavVisible] = useState(true);
+  const lastScrollY = useRef(0);
+  const mainRef = useRef(null);
+
+  // Apply theme to document
+  useEffect(() => {
+    document.documentElement.setAttribute('data-theme', theme);
+  }, [theme]);
+
+  // Handle scroll to hide/show nav
+  useEffect(() => {
+    const handleScroll = () => {
+      const currentScrollY = window.scrollY;
+      
+      if (currentScrollY > lastScrollY.current && currentScrollY > 100) {
+        // Scrolling down
+        setNavVisible(false);
+      } else {
+        // Scrolling up
+        setNavVisible(true);
+      }
+      
+      lastScrollY.current = currentScrollY;
+    };
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  const toggleTheme = () => {
+    setTheme(prev => prev === 'light' ? 'dark' : 'light');
+  };
 
   const addToCart = (product) => {
     setCart(prev => {
@@ -77,29 +111,37 @@ function App() {
     updateCartQuantity,
     toggleFavorite,
     cartTotal,
-    cartCount
+    cartCount,
+    theme,
+    toggleTheme,
+    navVisible
   };
 
   const renderPage = () => {
     switch(currentPage) {
-      case 'search': return <SearchPage />;
+      case 'chat': return <ChatPage />;
       case 'cart': return <CartPage />;
       case 'profile': return <ProfilePage />;
       case 'seller': return <SellerPage />;
+      case 'search': return <SearchPage />;
       default: return <HomePage />;
     }
   };
 
   return (
     <AppContext.Provider value={contextValue}>
-      <div className="min-h-screen gradient-bg noise pb-28 relative overflow-hidden">
-        {/* Animated background orbs */}
-        <div className="hero-orb orb-1" />
-        <div className="hero-orb orb-2" />
-        <div className="hero-orb orb-3" />
+      <div className={`min-h-screen ${theme === 'dark' ? 'gradient-bg-dark' : 'gradient-bg-light'} pb-24 relative overflow-hidden`}>
+        {/* Animated background orbs (dark mode only) */}
+        {theme === 'dark' && (
+          <>
+            <div className="hero-orb orb-1" />
+            <div className="hero-orb orb-2" />
+            <div className="hero-orb orb-3" />
+          </>
+        )}
         
         <Header />
-        <main className="max-w-lg mx-auto relative z-10">
+        <main ref={mainRef} className="max-w-lg mx-auto relative z-10">
           {renderPage()}
         </main>
         <BottomNav />
