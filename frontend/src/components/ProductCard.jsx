@@ -1,12 +1,13 @@
 import React, { useState } from 'react';
-import { Heart, Plus, User, Star, Zap } from 'lucide-react';
+import { Heart, Plus, User, Star, Zap, Edit3, Eye } from 'lucide-react';
 import { useApp } from '../App';
 
 const ProductCard = ({ product, index = 0 }) => {
-  const { addToCart, toggleFavorite, favorites } = useApp();
+  const { addToCart, toggleFavorite, favorites, userMode, setCurrentPage } = useApp();
   const [imageLoaded, setImageLoaded] = useState(false);
   const [isAdding, setIsAdding] = useState(false);
   const isFavorite = favorites.includes(product.id);
+  const isSellerMode = userMode === 'seller';
 
   const handleAddToCart = (e) => {
     e.stopPropagation();
@@ -14,6 +15,15 @@ const ProductCard = ({ product, index = 0 }) => {
     addToCart(product);
     setTimeout(() => setIsAdding(false), 600);
   };
+
+  const handleEdit = (e) => {
+    e.stopPropagation();
+    // Navigate to seller page for editing
+    setCurrentPage('seller');
+  };
+
+  // Mock stats for seller mode
+  const viewCount = Math.floor(Math.random() * 500) + 50;
 
   return (
     <div 
@@ -40,26 +50,36 @@ const ProductCard = ({ product, index = 0 }) => {
         {/* Gradient overlay */}
         <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
         
-        {/* Favorite Button - More transparent */}
-        <button
-          data-testid={`favorite-btn-${product.id}`}
-          onClick={(e) => {
-            e.stopPropagation();
-            toggleFavorite(product.id);
-          }}
-          className={`heart-btn absolute top-3 right-3 w-9 h-9 rounded-full flex items-center justify-center transition-all ${
-            isFavorite 
-              ? 'bg-white/30 backdrop-blur-md' 
-              : 'bg-black/20 backdrop-blur-md hover:bg-black/30'
-          }`}
-        >
-          <Heart 
-            className={`w-4 h-4 transition-all ${
-              isFavorite ? 'text-red-500 scale-110' : 'text-white/90'
+        {/* Favorite Button - More transparent (only in buyer mode) */}
+        {!isSellerMode && (
+          <button
+            data-testid={`favorite-btn-${product.id}`}
+            onClick={(e) => {
+              e.stopPropagation();
+              toggleFavorite(product.id);
+            }}
+            className={`heart-btn absolute top-3 right-3 w-9 h-9 rounded-full flex items-center justify-center transition-all ${
+              isFavorite 
+                ? 'bg-white/30 backdrop-blur-md' 
+                : 'bg-black/20 backdrop-blur-md hover:bg-black/30'
             }`}
-            fill={isFavorite ? 'currentColor' : 'none'}
-          />
-        </button>
+          >
+            <Heart 
+              className={`w-4 h-4 transition-all ${
+                isFavorite ? 'text-red-500 scale-110' : 'text-white/90'
+              }`}
+              fill={isFavorite ? 'currentColor' : 'none'}
+            />
+          </button>
+        )}
+
+        {/* View count badge (seller mode) */}
+        {isSellerMode && (
+          <div className="absolute top-3 right-3 flex items-center gap-1 px-2 py-1 bg-black/30 backdrop-blur-md rounded-full">
+            <Eye className="w-3 h-3 text-white/80" />
+            <span className="text-[10px] font-medium text-white/80">{viewCount}</span>
+          </div>
+        )}
 
         {/* Featured Badge */}
         {product.featured && (
@@ -90,7 +110,7 @@ const ProductCard = ({ product, index = 0 }) => {
           </p>
         </div>
 
-        {/* Seller & Add to Cart */}
+        {/* Seller & Action Button */}
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
             <div className="avatar-ring">
@@ -119,17 +139,29 @@ const ProductCard = ({ product, index = 0 }) => {
             </div>
           </div>
 
-          <button
-            data-testid={`add-to-cart-${product.id}`}
-            onClick={handleAddToCart}
-            disabled={isAdding}
-            className={`btn-gradient flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-bold transition-all ${
-              isAdding ? 'scale-95 opacity-80' : ''
-            }`}
-          >
-            <Plus className={`w-3.5 h-3.5 transition-transform ${isAdding ? 'rotate-180' : ''}`} />
-            <span>{isAdding ? 'Hozzáadva!' : 'Kosárba'}</span>
-          </button>
+          {/* Different button based on mode */}
+          {isSellerMode ? (
+            <button
+              data-testid={`edit-product-${product.id}`}
+              onClick={handleEdit}
+              className="flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-bold transition-all bg-[var(--bg-elevated)] border border-[var(--border-color)] text-[var(--text-primary)] hover:border-[var(--accent-orange)] hover:text-[var(--accent-orange)]"
+            >
+              <Edit3 className="w-3.5 h-3.5" />
+              <span>Szerkesztés</span>
+            </button>
+          ) : (
+            <button
+              data-testid={`add-to-cart-${product.id}`}
+              onClick={handleAddToCart}
+              disabled={isAdding}
+              className={`btn-gradient flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-bold transition-all ${
+                isAdding ? 'scale-95 opacity-80' : ''
+              }`}
+            >
+              <Plus className={`w-3.5 h-3.5 transition-transform ${isAdding ? 'rotate-180' : ''}`} />
+              <span>{isAdding ? 'Hozzáadva!' : 'Kosárba'}</span>
+            </button>
+          )}
         </div>
       </div>
     </div>

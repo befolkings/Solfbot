@@ -22,6 +22,7 @@ function App() {
   const [showSearch, setShowSearch] = useState(false);
   const [theme, setTheme] = useState('light');
   const [navVisible, setNavVisible] = useState(true);
+  const [userMode, setUserMode] = useState('buyer'); // 'buyer' or 'seller'
   const lastScrollY = useRef(0);
   const mainRef = useRef(null);
 
@@ -36,10 +37,8 @@ function App() {
       const currentScrollY = window.scrollY;
       
       if (currentScrollY > lastScrollY.current && currentScrollY > 100) {
-        // Scrolling down
         setNavVisible(false);
       } else {
-        // Scrolling up
         setNavVisible(true);
       }
       
@@ -114,7 +113,9 @@ function App() {
     cartCount,
     theme,
     toggleTheme,
-    navVisible
+    navVisible,
+    userMode,
+    setUserMode
   };
 
   const renderPage = () => {
